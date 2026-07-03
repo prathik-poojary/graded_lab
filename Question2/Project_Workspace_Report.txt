@@ -1,0 +1,57 @@
+# Question 2: Secure Project Workspace Setup Report
+
+## 1. Directory Structure Created
+
+**Command Executed:** `mkdir -p ~/graded_lab/Question2/secure_workspace`
+**Explanation:** A directory named `secure_workspace` was created within `~/graded_lab/Question2` to serve as the project workspace. This command ensures that the parent directories exist, creating them if necessary.
+
+## 2. File Permissions Before and After Modification
+
+**Initial Permissions (before `chmod`):
+**Command Executed:** `ls -l project_doc.txt`
+**Output:**
+```
+-rw-r--r-- 1 ubuntu ubuntu 0 Jul  3 16:58 project_doc.txt
+```
+**Explanation:** Initially, the `project_doc.txt` file had permissions `-rw-r--r--`, which translates to `644`. This means the owner (`ubuntu`) had read and write access, while group members and others had only read access.
+
+**Umask Value Used:**
+**Command Executed:** `umask`
+**Output:**
+```
+0022
+```
+**Explanation:** The `umask` value of `0022` was observed. This value determines the default permissions for newly created files and directories. For files, the default permissions are `666 - 022 = 644`, which aligns with the initial permissions of `project_doc.txt`.
+
+**Command Executed:** `chmod 600 project_doc.txt`
+**Final Permissions (after `chmod`):
+**Command Executed:** `ls -l project_doc.txt`
+**Output:**
+```
+-rw------- 1 ubuntu ubuntu 0 Jul  3 16:58 project_doc.txt
+```
+**Explanation:** The `chmod 600 project_doc.txt` command was executed to change the permissions of `project_doc.txt` to `-rw-------`. This grants read and write access only to the file owner (`ubuntu`), revoking all access for group members and others. This significantly enhances the security of the document.
+
+## 3. Ownership Details
+
+**Command Executed:** `ls -ld .` (executed from within `secure_workspace`)
+**Output:**
+```
+drwxr-xr-x 2 ubuntu ubuntu 4096 Jul  3 16:58 .
+```
+**Explanation:** The `ls -ld .` command, executed from within the `secure_workspace` directory, shows that the directory is owned by the user `ubuntu` and the group `ubuntu`. This ensures that the `ubuntu` user has full control over the workspace.
+
+## 4. Explanation of how permissions protect project data
+
+File permissions are crucial for protecting project data by controlling who can access and modify files and directories. By setting permissions to `600` for `project_doc.txt`, only the owner (`ubuntu`) can read and write to the file. This prevents unauthorized users from viewing or altering sensitive project information. The `umask` value ensures that newly created files have a reasonable default level of protection, which can then be further restricted as needed. Proper ownership also ensures accountability and control over the project workspace.
+
+## Screenshots showing permissions and ownership
+
+*(Screenshots would typically be embedded here, showing the terminal output for `ls -l` before and after `chmod`, `umask`, and `ls -ld`.)*
+
+## Explanation of observations
+
+*   **Initial Permissions**: The default permissions of `644` for `project_doc.txt` allowed read access to everyone, which is not ideal for sensitive project data.
+*   **Umask**: The `umask` of `0022` confirmed the default permission behavior for new files.
+*   **Modified Permissions**: Changing permissions to `600` successfully restricted access to only the owner, making the `project_doc.txt` file secure.
+*   **Ownership**: The `secure_workspace` directory and its contents are owned by `ubuntu`, providing clear administrative control.

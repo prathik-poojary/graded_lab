@@ -1,0 +1,69 @@
+# Question 4: File Access and I/O Investigation Report
+
+## 1. Open Files Identified
+
+**Command Executed:** `lsof -u $(whoami) | head -n 20`
+
+**Output (excerpt):**
+```
+COMMAND    PID   USER   FD      TYPE             DEVICE  SIZE/OFF   NODE NAME
+startup.s  705 ubuntu  cwd       DIR              254,0      4096  57296 /home/user
+startup.s  705 ubuntu  rtd       DIR              254,0      4096      2 /
+startup.s  705 ubuntu  txt       REG              254,0   1446024  78935 /usr/bin/bash
+startup.s  705 ubuntu  mem       REG              254,0   2125328  92023 /usr/lib/x86_64-linux-gnu/libc.so.6
+...
+```
+
+**Explanation:** The `lsof -u $(whoami)` command was used to list open files by the current user. The output shows various files and directories opened by the `startup.s` process (which is the shell itself), including the current working directory, root directory, the bash executable, and shared libraries. This provides insight into the files and resources actively being used by the user's processes.
+
+## 2. File Descriptor Observations
+
+**Command Executed:** `ls -l /proc/self/fd`
+
+**Output:**
+```
+total 0
+lrwx------ 1 ubuntu ubuntu 64 Jul  3 16:58 0 -> /dev/pts/0
+l-wx------ 1 ubuntu ubuntu 64 Jul  3 16:58 1 -> /home/ubuntu/graded_lab/Question4/file_descriptors.txt
+lrwx------ 1 ubuntu ubuntu 64 Jul  3 16:58 2 -> /dev/pts/0
+l-wx------ 1 ubuntu ubuntu 64 Jul  3 16:58 3 -> pipe:[3057]
+lr-x------ 1 ubuntu ubuntu 64 Jul  3 16:58 4 -> /proc/1456/fd
+```
+
+**Explanation:** The `/proc/self/fd` directory contains symbolic links to all files currently opened by the current process, with the link names corresponding to file descriptors. Descriptor `0` points to `/dev/pts/0` (standard input), `1` points to `file_descriptors.txt` (standard output redirected to a file), and `2` points to `/dev/pts/0` (standard error). This demonstrates how Linux uses file descriptors to manage I/O streams.
+
+## 3. Output Redirection and Error Redirection Results
+
+**Command Executed:** `echo "Standard Output" > stdout.txt`
+**Output (content of `stdout.txt`):**
+```
+Standard Output
+```
+**Explanation:** The `>` operator successfully redirected the standard output of the `echo` command to `stdout.txt`. This means that instead of printing to the console, the text "Standard Output" was written into the specified file.
+
+**Command Executed:** `ls non_existent_file 2> stderr.txt`
+**Output (content of `stderr.txt`):**
+```
+ls: cannot access 'non_existent_file': No such file or directory
+```
+**Explanation:** The `2>` operator redirected the standard error output of the `ls` command (which failed to find `non_existent_file`) to `stderr.txt`. This demonstrates how error messages can be captured and stored in a file, which is useful for debugging and logging.
+
+## 4. Resource Limits Observed
+
+**Command Executed:** `ulimit -a`
+
+**Output (excerpt):**
+```
+core file size              (blocks, -c) 0
+data seg size               (kbytes, -d) unlimited
+open files                          (-n) 65535
+stack size                  (kbytes, -s) 8192
+max user processes                  (-u) 15740
+virtual memory              (kbytes, -v) unlimited
+```
+
+**Explanation:** The `ulimit -a` command displayed the current resource limits for the user's shell. Key observations include a maximum number of open files set to `65535`, a stack size of `8192` kbytes, and a maximum of `15740` user processes. These limits prevent a single user or process from consuming excessive system resources, ensuring system stability.
+
+## 5. Explanation of how Linux manages file I/O
+
+Linux manages file I/O through a unified interface where everything is treated as a file, including devices, pipes, and sockets. When a process opens a file, the kernel assigns a file descriptor (a small integer) to it. Standard input (stdin), standard output (stdout), and standard error (stderr) are pre-assigned file descriptors 0, 1, and 2, respectively. Processes interact with these descriptors to perform read and write operations. Redirection operators (`>`, `>>`, `2>`, `&>`) allow altering the default destinations of stdout and stderr, enabling flexible control over where program output and error messages are sent. Resource limits, managed by `ulimit`, control the maximum resources a process can consume, such as the number of open files or memory, which is crucial for system stability and preventing resource exhaustion.

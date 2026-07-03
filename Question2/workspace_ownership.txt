@@ -1,0 +1,1 @@
+drwxr-xr-x 2 ubuntu ubuntu 4096 Jul  3 16:58 .

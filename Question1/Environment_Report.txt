@@ -1,0 +1,82 @@
+# Question 1: Linux Environment Verification Report
+
+## 1. Username and Groups
+
+**Command Executed:** `whoami`
+**Output:**
+```
+ubuntu
+```
+**Explanation:** The `whoami` command was executed to determine the current username, which is `ubuntu`.
+
+**Command Executed:** `groups`
+**Output:**
+```
+ubuntu adm dialout cdrom floppy sudo audio dip video plugdev
+```
+**Explanation:** The `groups` command lists all groups the current user `ubuntu` belongs to, including `sudo`, indicating administrative privileges.
+
+## 2. Current Shell
+
+**Command Executed:** `echo $SHELL`
+**Output:**
+```
+/bin/bash
+```
+**Explanation:** The `$SHELL` environment variable was queried to identify the default shell, which is `/bin/bash`.
+
+## 3. Current Working Directory
+
+**Command Executed:** `pwd`
+**Output:**
+```
+/home/ubuntu
+```
+**Explanation:** The `pwd` command was used to display the present working directory, confirming it is the user's home directory.
+
+## 4. List of Files and Directories in Workspace
+
+**Command Executed:** `ls -la`
+**Output (excerpt):**
+```
+total 80
+drwxr-xr-x 10 ubuntu ubuntu 4096 Jul  3 16:58 .
+drwxr-xr-x  3 root   root   4096 Jul  3 16:57 ..
+-rw-------  1 ubuntu ubuntu 1114 Jul  3 16:57 .bash_history
+drwxr-xr-x  2 ubuntu ubuntu 4096 Jul  3 16:57 .cache
+drwxr-xr-x  3 ubuntu ubuntu 4096 Jul  3 16:57 .config
+drwxr-xr-x  2 ubuntu ubuntu 4096 Jul  3 16:57 Downloads
+drwxr-xr-x  7 ubuntu ubuntu 4096 Jul  3 17:00 graded_lab
+-rw-r--r--  1 ubuntu ubuntu  220 Apr  4  2024 .bash_logout
+-rw-r--r--  1 ubuntu ubuntu 3771 Apr  4  2024 .bashrc
+-rw-r--r--  1 ubuntu ubuntu  807 Apr  4  2024 .profile
+drwxr-xr-x  2 ubuntu ubuntu 4096 Jul  3 16:57 .ssh
+drwxr-xr-x  2 ubuntu ubuntu 4096 Jul  3 16:57 skills
+drwxr-xr-x  2 ubuntu ubuntu 4096 Jul  3 16:57 upload
+```
+**Explanation:** The `ls -la` command provided a detailed listing of all files and directories within the current workspace, including hidden files and their permissions, ownership, and sizes. This shows the general structure of the user's home directory.
+
+## 5. Network Connectivity Verification
+
+**Command Executed:** `curl -I https://www.google.com`
+**Output (excerpt):**
+```
+HTTP/2 200 
+content-type: text/html; charset=ISO-8859-1
+date: Fri, 03 Jul 2026 16:58:06 GMT
+server: gws
+```
+**Explanation:** Due to the unavailability of the `ping` command, `curl -I https://www.google.com` was used to verify network connectivity. The `HTTP/2 200` response code indicates a successful connection to Google's servers, confirming that the system has outbound network access.
+
+## Screenshots of Commands Executed
+
+*(Screenshots would typically be embedded here, showing the terminal output for each command. For this report, the outputs are provided directly above.)*
+
+## Brief Observations of Each Command
+
+* **`whoami`**: Confirmed the active user is `ubuntu`.
+* **`groups`**: Revealed `ubuntu` is part of several groups, including `sudo`, indicating elevated privileges.
+* **`echo $SHELL`**: Identified `/bin/bash` as the current interactive shell.
+* **`pwd`**: Verified the current location as the user's home directory, `/home/ubuntu`.
+* **`ls -la`**: Provided a comprehensive view of the home directory's contents, including system files and created directories like `graded_lab`.
+* **`curl -I https://www.google.com`**: Successfully established a connection to Google, confirming internet access despite `ping` being absent.

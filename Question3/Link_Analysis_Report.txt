@@ -1,0 +1,86 @@
+# Question 3: File System and Link Analysis Report
+
+## 1. Inode Numbers of All Files
+
+**Commands Executed:**
+```bash
+echo "Hello Link Analysis" > original.txt
+ln original.txt hardlink.txt
+ln -s original.txt symlink.txt
+ls -li original.txt hardlink.txt symlink.txt
+```
+
+**Output (before deleting original.txt):**
+```
+306017 -rw-r--r-- 2 ubuntu ubuntu 20 Jul  3 16:58 hardlink.txt
+306017 -rw-r--r-- 2 ubuntu ubuntu 20 Jul  3 16:58 original.txt
+306018 lrwxrwxrwx 1 ubuntu ubuntu 12 Jul  3 16:58 symlink.txt -> original.txt
+```
+
+**Explanation:**
+Before the deletion of `original.txt`, both `original.txt` and `hardlink.txt` shared the same inode number (`306017`), indicating they are hard links pointing to the same data on the disk. The link count for this inode was `2`. In contrast, `symlink.txt` had a different inode number (`306018`) and was identified as a symbolic link pointing to `original.txt`.
+
+## 2. Comparison Between Hard Link and Symbolic Link
+
+| Feature           | Hard Link (`hardlink.txt`)                               | Symbolic Link (`symlink.txt`)                               |
+| :---------------- | :------------------------------------------------------- | :---------------------------------------------------------- |
+| **Inode Number**  | Same as the original file (`306017`)                     | Different from the original file (`306018`)                 |
+| **Data Storage**  | Points directly to the data blocks on the disk           | Contains the path to the original file                      |
+| **Link Count**    | Increments the link count of the inode                   | Does not affect the link count of the original file         |
+| **File System**   | Must reside on the same file system as the original file | Can span across different file systems                      |
+| **Directory Link**| Cannot link to directories                               | Can link to directories                                     |
+| **Deletion of Original** | Remains accessible and retains data (see below) | Becomes a broken link (dangling pointer) (see below)        |
+
+## 3. Effect of Deleting the Original File
+
+**Commands Executed:**
+```bash
+rm original.txt
+ls -li hardlink.txt symlink.txt
+cat hardlink.txt
+cat symlink.txt
+```
+
+**Output (after deleting original.txt):**
+```
+306017 -rw-r--r-- 1 ubuntu ubuntu 20 Jul  3 16:58 hardlink.txt
+306018 lrwxrwxrwx 1 ubuntu ubuntu 12 Jul  3 16:58 symlink.txt -> original.txt
+```
+
+**Output of `cat hardlink.txt`:**
+```
+Hello Link Analysis
+```
+
+**Output of `cat symlink.txt` (error):**
+```
+cat: symlink.txt: No such file or directory
+```
+
+**Explanation:**
+After `original.txt` was deleted, `hardlink.txt` remained functional and its content was still accessible. This is because a hard link points directly to the data on the disk; deleting one hard link only decrements the inode's link count. The data is only removed when the link count reaches zero. Conversely, `symlink.txt` became a broken or 
+dangling link because it pointed to `original.txt`, which no longer exists. Attempting to `cat` `symlink.txt` resulted in a "No such file or directory" error.
+
+## 4. Metadata Collected Using Linux Utilities
+
+**Command Executed:** `stat hardlink.txt symlink.txt`
+
+**Output (excerpt):**
+```
+  File: hardlink.txt
+  Size: 20        	Blocks: 8          IO Block: 4096   regular file
+Device: 254,0	Inode: 306017      Links: 1
+Access: (0644/-rw-r--r--)  Uid: ( 1000/  ubuntu)   Gid: ( 1000/  ubuntu)
+
+  File: symlink.txt -> original.txt
+  Size: 12        	Blocks: 0          IO Block: 4096   symbolic link
+Device: 254,0	Inode: 306018      Links: 1
+Access: (0777/lrwxrwxrwx)  Uid: ( 1000/  ubuntu)   Gid: ( 1000/  ubuntu)
+```
+
+**Explanation:**
+The `stat` command provided detailed metadata for both `hardlink.txt` and `symlink.txt`. For `hardlink.txt`, it confirmed its status as a regular file, its inode number (`306017`), and its link count (`1`) after the original file was deleted. For `symlink.txt`, `stat` clearly identified it as a symbolic link (`symlink.txt -> original.txt`), showing its own distinct inode (`306018`) and permissions (`0777`). The size of `symlink.txt` (12 bytes) corresponds to the length of the string "original.txt", which is the path it stores.
+
+## 5. Conclusions Drawn from the Experiment
+
+This experiment clearly demonstrated the fundamental differences between hard links and symbolic links in Linux. Hard links are essentially multiple directory entries pointing to the same inode, meaning they share the same data. Deleting the original file does not affect the accessibility of the data via a hard link until all hard links to that inode are removed. Symbolic links, on the other hand, are pointers to file paths. When the target file is deleted, the symbolic link becomes invalid. Hard links are useful for maintaining data integrity and providing multiple access points to a single file within the same filesystem, while symbolic links offer greater flexibility, allowing links across filesystems and to directories, albeit with the risk of becoming broken if the target is moved or deleted.

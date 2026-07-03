@@ -1,0 +1,17 @@
+HTTP/2 200 
+content-type: text/html; charset=ISO-8859-1
+content-security-policy-report-only: object-src 'none';base-uri 'self';script-src 'nonce-IQxHYf2PyJb5UjyordDSZg' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/other-hp
+accept-ch: Sec-CH-Prefers-Color-Scheme
+p3p: CP="This is not a P3P policy! See g.co/p3phelp for more info."
+date: Fri, 03 Jul 2026 16:58:06 GMT
+server: gws
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+expires: Fri, 03 Jul 2026 16:58:06 GMT
+cache-control: private
+set-cookie: __Secure-STRP=ANmZwa2Rz199WXsubsxBTU3_zdfhXU_vZxPlp9IKugvxByyxHVRuEoQdIDB_FMlx_FvGtud78FsOx8Ozf5Oex6rIRQnMNmCz3Q_p; expires=Fri, 03-Jul-2026 17:03:06 GMT; path=/; domain=.google.com; Secure; SameSite=strict
+set-cookie: AEC=AdJVEasOncaA_O1w0RxFoPpio4wAGB_EZeRNogDlmOGVRG-waXy-t8rArxw; expires=Wed, 30-Dec-2026 16:58:06 GMT; path=/; domain=.google.com; Secure; HttpOnly; SameSite=lax
+set-cookie: NID=532=rJfFhJAetxSwSgk1zRFcqo0xRdTwDfGNdsXL-lL2zIXMmVFRxUFmVtZLi8GxSY_zAbHkc9Dj7GwCmcQMvYwwonoe387-xg8j4wneRFD0q2rmUxp0q8uloC9Y5ZQK1iRImgKWER_Az0AyWz9yRWsohf4UcwfcKS_xWfcJtNPNTmD9jt_9-6YGsZNo9yKeCCysWoWdYVeTEM7uqBpPw5TH; expires=Sat, 02-Jan-2027 16:58:06 GMT; path=/; domain=.google.com; HttpOnly
+set-cookie: __Secure-BUCKET=CPUC; expires=Wed, 30-Dec-2026 16:58:06 GMT; path=/; domain=.google.com; Secure; HttpOnly
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+

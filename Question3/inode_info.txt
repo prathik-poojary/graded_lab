@@ -1,0 +1,3 @@
+306017 -rw-r--r-- 2 ubuntu ubuntu 20 Jul  3 16:58 hardlink.txt
+306017 -rw-r--r-- 2 ubuntu ubuntu 20 Jul  3 16:58 original.txt
+306018 lrwxrwxrwx 1 ubuntu ubuntu 12 Jul  3 16:58 symlink.txt -> original.txt

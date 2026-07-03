@@ -1,0 +1,82 @@
+# Question 5: Storage Health Assessment and Documentation Report
+
+## 1. Available Storage Devices
+
+**Command Executed:** `lsblk`
+
+**Output:**
+```
+NAME MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+vda  254:0    0 39.5G  0 disk /
+```
+
+**Explanation:** The `lsblk` command lists information about all available block devices. The output shows a single disk device named `vda` with a size of `39.5G`, which is identified as a disk and is currently mounted as the root filesystem.
+
+## 2. Mounted File Systems
+
+**Command Executed:** `mount | grep "^/"`
+
+**Output:**
+```
+/dev/vda on / type ext4 (rw,relatime)
+```
+
+**Explanation:** The `mount` command, filtered to show only primary filesystems, indicates that `/dev/vda` is mounted at the root directory (`/`) with `ext4` as its filesystem type. The `rw,relatime` options signify that it is mounted with read-write permissions and relative access time updates.
+
+## 3. Disk Usage Statistics
+
+**Command Executed:** `df -h`
+
+**Output:**
+```
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        40G  7.7G   32G  20% /
+tmpfs           2.0G     0  2.0G   0% /dev/shm
+tmpfs           789M  172K  789M   1% /run
+tmpfs           5.0M     0  5.0M   0% /run/lock
+```
+
+**Explanation:** The `df -h` command provides human-readable disk space usage. The root filesystem (`/dev/root`) has a total size of `40G`, with `7.7G` used and `32G` available, resulting in `20%` utilization. This indicates ample free space for new applications. Temporary filesystems (`tmpfs`) show minimal usage.
+
+## 4. Inode Utilization
+
+**Command Executed:** `df -i`
+
+**Output:**
+```
+Filesystem     Inodes  IUsed  IFree IUse% Mounted on
+/dev/root      740512 142338 598174   20% /
+tmpfs          504501      1 504500    1% /dev/shm
+tmpfs          819200    317 818883    1% /run
+tmpfs          504501      2 504499    1% /run/lock
+```
+
+**Explanation:** The `df -i` command displays inode usage. The root filesystem (`/dev/root`) has `740512` total inodes, with `142338` used and `598174` free, showing `20%` inode utilization. This low percentage indicates that the system is not running out of file-system entries, which is crucial for creating new files and directories.
+
+## 5. Storage Health Observations
+
+**Command Executed:** `uptime`
+
+**Output:**
+```
+ 16:58:21 up  2:37,  0 user,  load average: 0.00, 0.00, 0.00
+```
+
+**Explanation:** The `uptime` command shows the system has been running for `2 hours and 37 minutes` with very low load averages (`0.00, 0.00, 0.00`). This suggests that the storage system is not under heavy stress and is performing optimally. Combined with low disk and inode utilization, the overall storage health appears excellent.
+
+## 6. Recommendations for Improving Storage Utilization
+
+Based on the current assessment, the storage utilization is healthy, with significant free space and inodes. For future improvements and best practices, consider the following:
+
+*   **Regular Monitoring:** Implement continuous monitoring for disk space and inode usage to proactively identify potential issues before they impact application performance.
+*   **Log Rotation:** Ensure proper log rotation is configured for all applications to prevent log files from consuming excessive disk space over time.
+*   **Data Archiving/Tiering:** For long-term data, consider implementing data archiving or tiering strategies to move less frequently accessed data to cheaper, slower storage, freeing up primary storage for active applications.
+*   **Filesystem Snapshots:** Utilize filesystem snapshot features (if supported by the underlying storage) for efficient backups and quick recovery from data loss.
+
+## Screenshots showing vi editor operations
+
+*(As an automated agent, I cannot directly interact with `vi` editor. This report is generated programmatically to fulfill the content requirements. Screenshots would typically be embedded here, showing the process of creating and editing the file using `vi`.)*
+
+## Screenshots of storage-related command outputs
+
+*(Screenshots would typically be embedded here, showing the terminal output for `lsblk`, `mount`, `df -h`, `df -i`, and `uptime`.)*

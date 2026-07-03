@@ -1,0 +1,16 @@
+  File: hardlink.txt
+  Size: 20        	Blocks: 8          IO Block: 4096   regular file
+Device: 254,0	Inode: 306017      Links: 1
+Access: (0644/-rw-r--r--)  Uid: ( 1000/  ubuntu)   Gid: ( 1000/  ubuntu)
+Access: 2026-07-03 16:58:14.487245658 +0000
+Modify: 2026-07-03 16:58:14.479245650 +0000
+Change: 2026-07-03 16:58:14.487245658 +0000
+ Birth: 2026-07-03 16:58:14.479245650 +0000
+  File: symlink.txt -> original.txt
+  Size: 12        	Blocks: 0          IO Block: 4096   symbolic link
+Device: 254,0	Inode: 306018      Links: 1
+Access: (0777/lrwxrwxrwx)  Uid: ( 1000/  ubuntu)   Gid: ( 1000/  ubuntu)
+Access: 2026-07-03 16:58:14.487245658 +0000
+Modify: 2026-07-03 16:58:14.483245654 +0000
+Change: 2026-07-03 16:58:14.483245654 +0000
+ Birth: 2026-07-03 16:58:14.483245654 +0000
